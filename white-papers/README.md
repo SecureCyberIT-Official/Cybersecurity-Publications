@@ -10,7 +10,7 @@ Original published editions. The author-supplied PDFs are stored here unchanged;
 
 Examines reported Tor exit-relay compromises and SSH interception, distinguishes evidence from uncertainty, and outlines defensive controls for small-business servers.
 
-[Original article](https://securecyberit.com/hijacked-exits-the-october-2026-tor-exit-relay-compromise-and-what-it-requires-of-small-business-server-security/) · [Download the PDF](hijacked-exits-tor-exit-relay-white-paper.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/10/hijacked-exits-tor-exit-relay-white-paper.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/Hijacked-Exits-Tor-Exit-Relays-and-SSH-Risk-1.png)
+[Original article](https://securecyberit.com/hijacked-exits-the-october-2026-tor-exit-relay-compromise-and-what-it-requires-of-small-business-server-security/) · [Download the PDF](hijacked-exits-the-october-2026-tor-exit-relay-compromise-and-what-it-requires-of-small-business-server-security/hijacked-exits-tor-exit-relay-white-paper.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/10/hijacked-exits-tor-exit-relay-white-paper.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/Hijacked-Exits-Tor-Exit-Relays-and-SSH-Risk-1.png)
 
 ## Built on Linux, Controlled by the Vendor: What Open Source Really Means
 
@@ -18,7 +18,7 @@ Examines reported Tor exit-relay compromises and SSH interception, distinguishes
 
 Examines the distinction between open-source licensing and practical owner control, using enterprise Linux and consumer devices as examples.
 
-[Original article](https://securecyberit.com/built-on-linux-controlled-by-the-vendor-what-open-source-really-means/) · [Download the PDF](built-on-linux-controlled-by-the-vendor-white-paper.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/built-on-linux-controlled-by-the-vendor-white-paper.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/device-stack-og-1200.jpg)
+[Original article](https://securecyberit.com/built-on-linux-controlled-by-the-vendor-what-open-source-really-means/) · [Download the PDF](built-on-linux-controlled-by-the-vendor-what-open-source-really-means/built-on-linux-controlled-by-the-vendor-white-paper.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/built-on-linux-controlled-by-the-vendor-white-paper.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/device-stack-og-1200.jpg)
 
 ## Think Before You Paste: Destructive Terminal Commands on macOS
 
@@ -26,7 +26,7 @@ Examines the distinction between open-source licensing and practical owner contr
 
 Examines destructive terminal commands, privilege, modern macOS protections and recovery, distinguishing retrospective firsthand experience from documentation-based analysis.
 
-[Original article](https://securecyberit.com/think-before-you-paste-destructive-terminal-commands-macos/) · [Download the PDF](think-before-you-paste-revised-reader-edition.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-revised-reader-edition.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-hot-coffee.png)
+[Original article](https://securecyberit.com/think-before-you-paste-destructive-terminal-commands-macos/) · [Download the PDF](think-before-you-paste-destructive-terminal-commands-macos/think-before-you-paste-revised-reader-edition.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-revised-reader-edition.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-hot-coffee.png)
 
 ## File integrity and usage
 
