@@ -2,6 +2,9 @@ name: SecureCyberIT White Paper Sync
 
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-white-papers.yml']
 
 permissions:
   contents: read
