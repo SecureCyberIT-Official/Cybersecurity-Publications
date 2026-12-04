@@ -40,6 +40,8 @@ jobs:
                       raise ValueError('Unexpected host')
                   return r.read()
           root='https://securecyberit.com'
+          index=pathlib.Path('white-papers/README.md')
+          catalog=index.read_text(encoding='utf-8')
           page=1
           while True:
               posts=json.loads(get(root+'/wp-json/wp/v2/posts?categories=19&status=publish&per_page=100&page='+str(page)))
@@ -55,16 +57,51 @@ jobs:
                   if not re.fullmatch(r'[a-z0-9-]+',slug):
                       raise ValueError('Unexpected slug')
                   folder=pathlib.Path('white-papers')/slug
-                  if folder.exists():
-                      continue
                   data=get(urls[0])
                   if not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]:
                       raise ValueError('Invalid PDF')
-                  folder.mkdir(parents=True)
+                  folder.mkdir(parents=True, exist_ok=True)
                   filename=urls[0].rsplit('/',1)[1]
-                  (folder/filename).write_bytes(data)
+                  target=folder/filename
+                  old=list(folder.glob('*.pdf'))
+                  if len(old)>1:
+                      raise ValueError('Unexpected multiple PDFs in '+slug)
+                  if not target.exists() or target.read_bytes()!=data:
+                      target.write_bytes(data)
+                  for previous in old:
+                      if previous!=target:
+                          catalog=catalog.replace('('+slug+'/'+previous.name+')','('+slug+'/'+filename+')')
+                          catalog=catalog.replace('('+root+'/wp-content/uploads/'+previous.name+')','('+urls[0]+')')
+                          previous.unlink()
                   title=html.unescape(p['title']['rendered'])
-                  (folder/'README.md').write_text('# '+title+'\n\nAuthor: Jacques Lamour\n\nPublished: '+p['date'][:10]+'\n\nOriginal article: '+p['link']+'\n\nOriginal PDF: '+urls[0]+'\n\nSHA-256: '+hashlib.sha256(data).hexdigest()+'\n',encoding='utf-8')
+                  metadata=folder/'README.md'
+                  if metadata.exists():
+                      prior=metadata.read_text(encoding='utf-8')
+                      match=re.search(r'^Original PDF: (.+)'# '+title+'\n\nAuthor: Jacques Lamour\n\nPublished: '+p['date'][:10]+'\n\nOriginal article: '+p['link']+'\n\nOriginal PDF: '+urls[0]+'\n\nSHA-256: '+hashlib.sha256(data).hexdigest()+'\n',encoding='utf-8')
+              if len(posts)<100:
+                  break
+              page+=1
+          index.write_text(catalog,encoding='utf-8')
+          pathlib.Path('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.as_posix()+'\n' for p in sorted(pathlib.Path('white-papers').glob('*/*.pdf'))),encoding='utf-8')
+          PY
+      - name: Commit new publications
+        run: |
+          set -euo pipefail
+          git add -- white-papers/ SHA256SUMS
+          if git diff --cached --quiet; then
+            echo "No new publications"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync published SecureCyberIT white papers"
+          git push origin HEAD:main
+,prior,re.M)
+                      if match:
+                          catalog=catalog.replace('('+match.group(1)+')','('+urls[0]+')')
+                  if '('+slug+'/'+filename+')' not in catalog:
+                      catalog+='\n## '+title+'\n\n**Published:** '+p['date'][:10]+' · **Author:** Jacques Lamour\n\n[Original article]('+p['link']+') · [Download the PDF]('+slug+'/'+filename+') · [Website PDF]('+urls[0]+')\n'
+                  metadata.write_text('# '+title+'\n\nAuthor: Jacques Lamour\n\nPublished: '+p['date'][:10]+'\n\nOriginal article: '+p['link']+'\n\nOriginal PDF: '+urls[0]+'\n\nSHA-256: '+hashlib.sha256(data).hexdigest()+'\n',encoding='utf-8')
               if len(posts)<100:
                   break
               page+=1
