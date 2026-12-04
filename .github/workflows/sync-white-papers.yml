@@ -1,0 +1,26 @@
+name: SecureCyberIT White Paper Sync
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Test SecureCyberIT PDF access
+        run: |
+          curl --fail --show-error --silent \
+            --proto '=https' \
+            --max-time 60 \
+            'https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-revised-reader-edition.pdf' \
+            -o /tmp/white-paper.pdf
+
+          file /tmp/white-paper.pdf
+          test "$(head -c 5 /tmp/white-paper.pdf)" = '%PDF-'
+          sha256sum /tmp/white-paper.pdf
+          echo "PDF download successful"
