@@ -12,15 +12,30 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - name: Test SecureCyberIT PDF access
+      - name: Verify all three white papers
         run: |
-          curl --fail --show-error --silent \
-            --proto '=https' \
-            --max-time 60 \
-            'https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-revised-reader-edition.pdf' \
-            -o /tmp/white-paper.pdf
+          set -euo pipefail
 
-          file /tmp/white-paper.pdf
-          test "$(head -c 5 /tmp/white-paper.pdf)" = '%PDF-'
-          sha256sum /tmp/white-paper.pdf
-          echo "PDF download successful"
+          base="https://securecyberit.com/wp-content/uploads"
+
+          for path in \
+            "2026/10/hijacked-exits-tor-exit-relay-white-paper.pdf" \
+            "2026/11/built-on-linux-controlled-by-the-vendor-white-paper.pdf" \
+            "2026/11/think-before-you-paste-revised-reader-edition.pdf"
+          do
+            filename="${path##*/}"
+
+            curl --fail --show-error --silent \
+              --proto '=https' \
+              --max-time 60 \
+              "$base/$path" \
+              -o "/tmp/$filename"
+
+            file "/tmp/$filename"
+            test "$(head -c 5 "/tmp/$filename")" = "%PDF-"
+            sha256sum "/tmp/$filename"
+
+            echo "SUCCESS: $filename"
+          done
+
+          echo "All three PDF download tests passed"
