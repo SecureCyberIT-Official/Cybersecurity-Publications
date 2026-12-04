@@ -77,26 +77,7 @@ jobs:
                   metadata=folder/'README.md'
                   if metadata.exists():
                       prior=metadata.read_text(encoding='utf-8')
-                      match=re.search(r'^Original PDF: (.+)'# '+title+'\n\nAuthor: Jacques Lamour\n\nPublished: '+p['date'][:10]+'\n\nOriginal article: '+p['link']+'\n\nOriginal PDF: '+urls[0]+'\n\nSHA-256: '+hashlib.sha256(data).hexdigest()+'\n',encoding='utf-8')
-              if len(posts)<100:
-                  break
-              page+=1
-          index.write_text(catalog,encoding='utf-8')
-          pathlib.Path('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.as_posix()+'\n' for p in sorted(pathlib.Path('white-papers').glob('*/*.pdf'))),encoding='utf-8')
-          PY
-      - name: Commit new publications
-        run: |
-          set -euo pipefail
-          git add -- white-papers/ SHA256SUMS
-          if git diff --cached --quiet; then
-            echo "No new publications"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync published SecureCyberIT white papers"
-          git push origin HEAD:main
-,prior,re.M)
+                      match=re.search(r'^Original PDF: (.+)$',prior,re.M)
                       if match:
                           catalog=catalog.replace('('+match.group(1)+')','('+urls[0]+')')
                   if '('+slug+'/'+filename+')' not in catalog:
@@ -109,7 +90,7 @@ jobs:
       - name: Commit new publications
         run: |
           set -euo pipefail
-          git add -- white-papers/
+          git add -- white-papers/ SHA256SUMS
           if git diff --cached --quiet; then
             echo "No new publications"
             exit 0
