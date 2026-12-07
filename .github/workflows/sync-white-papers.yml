@@ -27,12 +27,55 @@ jobs:
           import json, urllib.request, urllib.parse, re, pathlib, hashlib, html
           from html.parser import HTMLParser
           class Links(HTMLParser):
-              def __init__(self):
+              VOID = frozenset('area base br col embed hr img input link meta param source track wbr'.split())
+              def __init__(self, preferred_id=None):
                   super().__init__()
+                  self.preferred_id=preferred_id
+                  self.stack=[]
                   self.links=[]
+                  self.preferred=[]
+                  self.designated_count=0
               def handle_starttag(self, tag, attrs):
-                  if tag=='a':
-                      self.links.extend(v for k,v in attrs if k=='href' and v)
+                  attrs=dict(attrs)
+                  marked=self.preferred_id is not None and attrs.get('id')==self.preferred_id
+                  if marked:
+                      self.designated_count+=1
+                  active=marked or (bool(self.stack) and self.stack[-1][1])
+                  if tag=='a' and attrs.get('href'):
+                      self.links.append(attrs['href'])
+                      if active:
+                          self.preferred.append(attrs['href'])
+                  if tag not in self.VOID:
+                      self.stack.append((tag, active))
+              def handle_startendtag(self, tag, attrs):
+                  self.handle_starttag(tag, attrs)
+                  if tag not in self.VOID:
+                      self.handle_endtag(tag)
+              def handle_endtag(self, tag):
+                  for i in range(len(self.stack)-1, -1, -1):
+                      if self.stack[i][0]==tag:
+                          del self.stack[i:]
+                          return
+
+          PDF_URL=re.compile(r'https://securecyberit\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[A-Za-z0-9_.-]+\.pdf')
+          PREFERRED_BLOCK_BY_POST={1336: 'scit-grc-download'}
+
+          def publication_pdf(p):
+              post_id=p['id']
+              parser=Links(PREFERRED_BLOCK_BY_POST.get(post_id))
+              parser.feed(p['content']['rendered'])
+              parser.close()
+              if post_id in PREFERRED_BLOCK_BY_POST:
+                  if parser.designated_count!=1:
+                      raise ValueError('Expected one designated white-paper block for post '+str(post_id))
+                  pool=parser.preferred
+              else:
+                  pool=parser.links
+              urls=sorted({u for u in pool if PDF_URL.fullmatch(u)})
+              if len(urls)!=1:
+                  raise ValueError('Expected exactly one eligible white paper PDF for post '+str(post_id))
+              return urls[0]
+
           def get(url):
               request=urllib.request.Request(url, headers={'User-Agent':'SecureCyberIT-PublicationSync/1.0','Accept':'application/json' if '/wp-json/' in url else 'application/pdf'})
               with urllib.request.urlopen(request, timeout=60) as r:
@@ -48,20 +91,16 @@ jobs:
               for p in posts:
                   if p['status']!='publish' or 19 not in p['categories'] or p.get('content',{}).get('protected'):
                       continue
-                  parser=Links()
-                  parser.feed(p['content']['rendered'])
-                  urls=sorted(set(u for u in parser.links if re.fullmatch(r'https://securecyberit\.com/wp-content/uploads/[0-9]{4}/[0-9]{2}/[A-Za-z0-9_.-]+\.pdf',u)))
-                  if len(urls)!=1:
-                      raise ValueError('Expected exactly one PDF for post '+str(p['id']))
+                  pdf_url=publication_pdf(p)
                   slug=p['slug']
                   if not re.fullmatch(r'[a-z0-9-]+',slug):
                       raise ValueError('Unexpected slug')
                   folder=pathlib.Path('white-papers')/slug
-                  data=get(urls[0])
+                  data=get(pdf_url)
                   if not data.startswith(b'%PDF-') or b'%%EOF' not in data[-2048:]:
                       raise ValueError('Invalid PDF')
                   folder.mkdir(parents=True, exist_ok=True)
-                  filename=urls[0].rsplit('/',1)[1]
+                  filename=pdf_url.rsplit('/',1)[1]
                   target=folder/filename
                   old=list(folder.glob('*.pdf'))
                   if len(old)>1:
@@ -71,7 +110,7 @@ jobs:
                   for previous in old:
                       if previous!=target:
                           catalog=catalog.replace('('+slug+'/'+previous.name+')','('+slug+'/'+filename+')')
-                          catalog=catalog.replace('('+root+'/wp-content/uploads/'+previous.name+')','('+urls[0]+')')
+                          catalog=catalog.replace('('+root+'/wp-content/uploads/'+previous.name+')','('+pdf_url+')')
                           previous.unlink()
                   title=html.unescape(p['title']['rendered'])
                   metadata=folder/'README.md'
@@ -79,13 +118,22 @@ jobs:
                       prior=metadata.read_text(encoding='utf-8')
                       match=re.search(r'^Original PDF: (.+)$',prior,re.M)
                       if match:
-                          catalog=catalog.replace('('+match.group(1)+')','('+urls[0]+')')
+                          catalog=catalog.replace('('+match.group(1)+')','('+pdf_url+')')
                   if '('+slug+'/'+filename+')' not in catalog:
-                      catalog+='\n## '+title+'\n\n**Published:** '+p['date'][:10]+' · **Author:** Jacques Lamour\n\n[Original article]('+p['link']+') · [Download the PDF]('+slug+'/'+filename+') · [Website PDF]('+urls[0]+')\n'
-                  metadata.write_text('# '+title+'\n\nAuthor: Jacques Lamour\n\nPublished: '+p['date'][:10]+'\n\nOriginal article: '+p['link']+'\n\nOriginal PDF: '+urls[0]+'\n\nSHA-256: '+hashlib.sha256(data).hexdigest()+'\n',encoding='utf-8')
+                      entry='\n## '+title+'\n\n**Published:** '+p['date'][:10]+' · **Author:** Jacques Lamour\n\n[Original article]('+p['link']+') · [Download the PDF]('+slug+'/'+filename+') · [Website PDF]('+pdf_url+')\n'
+                      entry_before='\n## File integrity and usage\n'
+                      if entry_before in catalog:
+                          catalog=catalog.replace(entry_before,entry+'\n'+entry_before,1)
+                      else:
+                          catalog+=entry
+                  metadata.write_text('# '+title+'\n\nAuthor: Jacques Lamour\n\nPublished: '+p['date'][:10]+'\n\nOriginal article: '+p['link']+'\n\nOriginal PDF: '+pdf_url+'\n\nSHA-256: '+hashlib.sha256(data).hexdigest()+'\n',encoding='utf-8')
               if len(posts)<100:
                   break
               page+=1
+          index.write_text(catalog,encoding='utf-8')
+          manifest=pathlib.Path('SHA256SUMS')
+          pdf_paths=sorted(index.parent.glob('*/*.pdf'))
+          manifest.write_text(''.join(hashlib.sha256(path.read_bytes()).hexdigest()+'  '+path.as_posix()+'\n' for path in pdf_paths),encoding='utf-8')
           PY
       - name: Commit new publications
         run: |
