@@ -28,6 +28,13 @@ Examines destructive terminal commands, privilege, modern macOS protections and 
 
 [Original article](https://securecyberit.com/think-before-you-paste-destructive-terminal-commands-macos/) · [Download the PDF](think-before-you-paste-destructive-terminal-commands-macos/think-before-you-paste-revised-reader-edition.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-revised-reader-edition.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/think-before-you-paste-hot-coffee.png)
 
+## Your Dashboard Is Green. Is Your Business Protected?
+
+**Published:** 2026-12-09 · **Author:** Jacques Lamour
+
+[Original article](https://securecyberit.com/your-dashboard-is-green-is-your-business-protected/) · [Download the PDF](your-dashboard-is-green-is-your-business-protected/securecyberit-grc-white-paper-fixed.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/securecyberit-grc-white-paper-fixed.pdf)
+
+
 ## File integrity and usage
 
 [SHA256SUMS](../SHA256SUMS) records the SHA-256 checksums of the supplied PDFs. Filenames and file bytes are preserved. The papers retain the authorship, sources, disclaimers, and usage statements present in the originals. No additional reuse license is granted by this repository.
