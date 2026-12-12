@@ -32,14 +32,18 @@ Examines destructive terminal commands, privilege, modern macOS protections and 
 
 **Published:** 2026-12-09 · **Author:** Jacques Lamour
 
-[Original article](https://securecyberit.com/your-dashboard-is-green-is-your-business-protected/) · [Download the PDF](your-dashboard-is-green-is-your-business-protected/securecyberit-grc-white-paper-fixed.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/securecyberit-grc-white-paper-fixed.pdf)
+Examines how governance, risk, compliance, and assurance connect security decisions to evidence of effective safeguards, with practical record designs, a worked example, evidence checks, and a proposed 30-day starter plan.
+
+[Original article](https://securecyberit.com/your-dashboard-is-green-is-your-business-protected/) · [Download the PDF](your-dashboard-is-green-is-your-business-protected/securecyberit-grc-white-paper-fixed.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/securecyberit-grc-white-paper-fixed.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/grc-dashboard-evidence-roro-ccje-stage.png)
 
 
 ## 20 Everyday Terminal Habits for Ubuntu, Linux Mint, and Other Debian-Based Systems
 
 **Published:** 2026-12-11 · **Author:** Jacques Lamour
 
-[Original article](https://securecyberit.com/20-everyday-terminal-habits-ubuntu-mint-debian/) · [Download the PDF](20-everyday-terminal-habits-ubuntu-mint-debian/SecureCyberIT_20_Everyday_Terminal_Habits.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/SecureCyberIT_20_Everyday_Terminal_Habits.pdf)
+Covers 20 practical terminal habits for Debian-family Linux systems: inspecting the computer, managing software, handling files and backups, and checking networking and security. Distinguishes inspection from changes and explains platform-specific limits and verification steps.
+
+[Original article](https://securecyberit.com/20-everyday-terminal-habits-ubuntu-mint-debian/) · [Download the PDF](20-everyday-terminal-habits-ubuntu-mint-debian/SecureCyberIT_20_Everyday_Terminal_Habits.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/SecureCyberIT_20_Everyday_Terminal_Habits.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/12/five-everyday-linux-terminal-habits-ccje-plush.png)
 
 
 ## File integrity and usage
