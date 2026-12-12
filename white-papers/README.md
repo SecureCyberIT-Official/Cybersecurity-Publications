@@ -32,7 +32,9 @@ Examines destructive terminal commands, privilege, modern macOS protections and 
 
 **Published:** 2026-12-09 · **Author:** Jacques Lamour
 
-[Original article](https://securecyberit.com/your-dashboard-is-green-is-your-business-protected/) · [Download the PDF](your-dashboard-is-green-is-your-business-protected/securecyberit-grc-white-paper-fixed.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/securecyberit-grc-white-paper-fixed.pdf)
+Examines governance, risk, compliance and assurance for small businesses, connecting decision records, risk registers, obligations and evidence checks. Uses fictional coverage figures to illustrate why a green dashboard is not proof of effective protection and introduces a practical starter plan.
+
+[Original article](https://securecyberit.com/your-dashboard-is-green-is-your-business-protected/) · [Download the PDF](your-dashboard-is-green-is-your-business-protected/securecyberit-grc-white-paper-fixed.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/securecyberit-grc-white-paper-fixed.pdf) · [Original featured illustration](https://securecyberit.com/wp-content/uploads/2026/11/grc-dashboard-evidence-roro-ccje-stage.png)
 
 
 ## 20 Everyday Terminal Habits for Ubuntu, Linux Mint, and Other Debian-Based Systems
