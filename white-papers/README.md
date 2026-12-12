@@ -35,6 +35,13 @@ Examines destructive terminal commands, privilege, modern macOS protections and 
 [Original article](https://securecyberit.com/your-dashboard-is-green-is-your-business-protected/) · [Download the PDF](your-dashboard-is-green-is-your-business-protected/securecyberit-grc-white-paper-fixed.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/11/securecyberit-grc-white-paper-fixed.pdf)
 
 
+## 20 Everyday Terminal Habits for Ubuntu, Linux Mint, and Other Debian-Based Systems
+
+**Published:** 2026-12-11 · **Author:** Jacques Lamour
+
+[Original article](https://securecyberit.com/20-everyday-terminal-habits-ubuntu-mint-debian/) · [Download the PDF](20-everyday-terminal-habits-ubuntu-mint-debian/SecureCyberIT_20_Everyday_Terminal_Habits.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/SecureCyberIT_20_Everyday_Terminal_Habits.pdf)
+
+
 ## File integrity and usage
 
 [SHA256SUMS](../SHA256SUMS) records the SHA-256 checksums of the supplied PDFs. Filenames and file bytes are preserved. The papers retain the authorship, sources, disclaimers, and usage statements present in the originals. No additional reuse license is granted by this repository.
