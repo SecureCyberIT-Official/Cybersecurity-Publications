@@ -42,6 +42,13 @@ Examines destructive terminal commands, privilege, modern macOS protections and 
 [Original article](https://securecyberit.com/20-everyday-terminal-habits-ubuntu-mint-debian/) · [Download the PDF](20-everyday-terminal-habits-ubuntu-mint-debian/SecureCyberIT_20_Everyday_Terminal_Habits.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/SecureCyberIT_20_Everyday_Terminal_Habits.pdf)
 
 
+## Linux Security: Trusted Boot and the Trade-Offs for Your Lab
+
+**Published:** 2026-12-15 · **Author:** Jacques Lamour
+
+[Original article](https://securecyberit.com/linux-security-trusted-boot-and-the-trade-offs-for-your-lab/) · [Download the PDF](linux-security-trusted-boot-and-the-trade-offs-for-your-lab/securecyberit-trusted-boot-lab-tradeoffs.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/securecyberit-trusted-boot-lab-tradeoffs.pdf)
+
+
 ## File integrity and usage
 
 [SHA256SUMS](../SHA256SUMS) records the SHA-256 checksums of the supplied PDFs. Filenames and file bytes are preserved. The papers retain the authorship, sources, disclaimers, and usage statements present in the originals. No additional reuse license is granted by this repository.
