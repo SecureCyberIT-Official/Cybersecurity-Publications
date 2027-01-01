@@ -49,6 +49,13 @@ Examines destructive terminal commands, privilege, modern macOS protections and 
 [Original article](https://securecyberit.com/linux-security-trusted-boot-and-the-trade-offs-for-your-lab/) · [Download the PDF](linux-security-trusted-boot-and-the-trade-offs-for-your-lab/securecyberit-trusted-boot-lab-tradeoffs.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/securecyberit-trusted-boot-lab-tradeoffs.pdf)
 
 
+## Europe’s Open-Source Shift: From Big Tech Dependence to Digital Sovereignty
+
+**Published:** 2027-01-01 · **Author:** Jacques Lamour
+
+[Original article](https://securecyberit.com/europe-open-source-shift-digital-sovereignty-privacy-cost/) · [Download the PDF](europe-open-source-shift-digital-sovereignty-privacy-cost/SecureCyberIT-Europe-Open-Source-Shift-White-Paper.pdf) · [Website PDF](https://securecyberit.com/wp-content/uploads/2026/12/SecureCyberIT-Europe-Open-Source-Shift-White-Paper.pdf)
+
+
 ## File integrity and usage
 
 [SHA256SUMS](../SHA256SUMS) records the SHA-256 checksums of the supplied PDFs. Filenames and file bytes are preserved. The papers retain the authorship, sources, disclaimers, and usage statements present in the originals. No additional reuse license is granted by this repository.
